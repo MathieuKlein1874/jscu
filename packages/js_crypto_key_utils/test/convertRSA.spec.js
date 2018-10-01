@@ -1,6 +1,8 @@
 import keyutils from '../src/index.js';
 import sampleRSA from './rsa_sample.js';
 
+import jseu from 'js-encoding-utils';
+
 import chai from 'chai';
 // const should = chai.should();
 const expect = chai.expect;
@@ -42,6 +44,42 @@ describe('RSA Key conversion from/to JWK test.', () => {
       const pempri = keyutils.fromJwkTo('pem', sampleRSA[bitLen].privateKey.jwk, 'private');
 
       return (pempub === sampleRSA[bitLen].publicKey.pem) && (pempri === sampleRSA[bitLen].privateKey.pem);
+    });
+    console.log(array);
+    expect( array.every( (a) => a)).to.be.true;
+  });
+
+  it('JWK RSA should be successfully converted from DER', async () => {
+    const array = bits.map( (bitLen) => {
+      const derpub = jseu.formatter.pemToBin(sampleRSA[bitLen].publicKey.pem);
+      const derpri = jseu.formatter.pemToBin(sampleRSA[bitLen].privateKey.pem);
+
+      // public key
+      const jwkpub = keyutils.toJwkFrom('der', derpub, 'public');
+
+      // private key
+      const jwkpri = keyutils.toJwkFrom('der', derpri, 'private');
+
+
+      return (JSON.stringify(objectSort(jwkpub)) === JSON.stringify(objectSort(sampleRSA[bitLen].publicKey.jwk)))
+        && (JSON.stringify(objectSort(jwkpri)) === JSON.stringify(objectSort(sampleRSA[bitLen].privateKey.jwk)));
+    });
+    console.log(array);
+    expect( array.every( (a) => a)).to.be.true;
+  });
+
+  it('DER RSA should be successfully converted from JWK', async () => {
+    const array = bits.map( (bitLen) => {
+
+      const pempub = keyutils.fromJwkTo('pem', sampleRSA[bitLen].publicKey.jwk, 'public');
+
+      const pempri = keyutils.fromJwkTo('pem', sampleRSA[bitLen].privateKey.jwk, 'private');
+
+      const derpub = jseu.formatter.pemToBin(pempub);
+      const derpri = jseu.formatter.pemToBin(pempri);
+
+      return (derpub.toString() === jseu.formatter.pemToBin(sampleRSA[bitLen].publicKey.pem).toString())
+        && (derpri.toString() === jseu.formatter.pemToBin(sampleRSA[bitLen].privateKey.pem).toString());
     });
     console.log(array);
     expect( array.every( (a) => a)).to.be.true;
