@@ -1,6 +1,6 @@
 {
   "name": "js-crypto-utils",
-  "version": "0.14.6",
+  "version": "0.14.7",
   "description": "JavaScript cryptographic utilities for OpenSSL-WebCrypto compatibility including PEM/X509-JWK converter.",
   "main": "dist/jscu.bundle.js",
   "scripts": {
@@ -16,7 +16,8 @@
     "webpack": "./node_modules/.bin/webpack --optimize-minimize --mode development --config webpack.dev.js",
     "webpack:prod": "cross-env NODE_ENV=production ./node_modules/.bin/webpack --optimize-minimize --mode production --config webpack.prod.js",
     "analyze": "cross-env NODE_ENV=production ./node_modules/.bin/webpack --mode production --optimize-minimize --json --config webpack.prod.js | webpack-bundle-size-analyzer",
-    "build": "cross-env NODE_ENV=production ./node_modules/.bin/babel src -d dist/ --keep-file-extension && npm run webpack:prod"
+    "babel": "cross-env NODE_ENV=production ./node_modules/.bin/babel src -d dist/ --keep-file-extension",
+    "build": "npm run babel && npm run webpack:prod"
   },
   "author": "Jun Kurihara",
   "license": "MIT",
@@ -67,7 +68,7 @@
     "js-crypto-random": "^0.2.4",
     "js-crypto-rsa": "^0.4.1",
     "js-encoding-utils": "^0.3.0",
-    "js-x509-utils": "^0.3.1",
+    "js-x509-utils": "^0.3.2",
     "lodash.clonedeep": "^4.5.0"
   }
 }
